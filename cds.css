@@ -1,0 +1,77 @@
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.tab-btn.active {
+  background-color: #15803d;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+}
+
+/* Hiệu ứng chuyển cảnh mượt cho Tab, Bài học & Toast */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-anim {
+  animation: fadeSlideIn 0.2s ease-out;
+}
+
+.panel-anim {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lesson-switch-anim {
+  animation: fadeSlideIn 0.25s ease-out;
+}
+
+/* Hiệu ứng đóng/mở Accordion học phần kiểu Coursera */
+.module-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.module-accordion-body.open {
+  grid-template-rows: 1fr;
+}
+
+.module-accordion-inner {
+  overflow: hidden;
+}
+
+.module-chevron {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.module-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Thanh cuộn tinh gọn cho khu vực thuyết minh & danh mục */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
