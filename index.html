@@ -16,7 +16,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <!-- File CSS riêng -->
-  <link rel="stylesheet" href="cds.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -61,7 +61,6 @@
         <button type="button" data-tab="training" class="tab-btn active shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">
           <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300"></i>
           <span>Công tác Huấn luyện</span>
-          <span class="ml-1 px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-400 text-slate-950 uppercase">Trọng tâm</span>
         </button>
         <button type="button" data-tab="overview" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-200 hover:bg-slate-700 transition cursor-pointer">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
@@ -86,6 +85,104 @@
       </div>
     </nav>
   </header>
+
+  <!-- ===================================================================== -->
+<!-- MÀN HÌNH ĐĂNG NHẬP (PHONG CÁCH VNeID - KHÔNG QR, 3 TƯ CÁCH ĐĂNG NHẬP) -->
+<!-- ===================================================================== -->
+<div id="login-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-8 overflow-y-auto"
+     style="background: radial-gradient(circle at 50% 25%, #a80d14 0%, #8c0308 55%, #650206 100%);">
+  <!-- Họa tiết trống đồng nền -->
+  <div class="pointer-events-none fixed inset-0 opacity-90 bg-no-repeat bg-center"
+       style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23ffd25a' stroke-opacity='0.11' transform='translate(400 400)'%3E%3Ccircle r='385' stroke-width='2'/%3E%3Ccircle r='368' stroke-width='1.2'/%3E%3Ccircle r='342' stroke-width='26' stroke-dasharray='6 14' stroke-opacity='0.09'/%3E%3Ccircle r='314' stroke-width='2'/%3E%3Ccircle r='296' stroke-width='1'/%3E%3Ccircle r='270' stroke-width='28' stroke-dasharray='18 10 4 10' stroke-opacity='0.08'/%3E%3Ccircle r='242' stroke-width='2'/%3E%3Ccircle r='226' stroke-width='1.2'/%3E%3Ccircle r='200' stroke-width='22' stroke-dasharray='3 13' stroke-opacity='0.12'/%3E%3Ccircle r='174' stroke-width='2'/%3E%3Ccircle r='158' stroke-width='1'/%3E%3Ccircle r='134' stroke-width='20' stroke-dasharray='10 8' stroke-opacity='0.09'/%3E%3Ccircle r='110' stroke-width='2'/%3E%3Ccircle r='94' stroke-width='1.2'/%3E%3Ccircle r='68' stroke-width='38' stroke-dasharray='5 16' stroke-opacity='0.12'/%3E%3Ccircle r='34' stroke-width='1.5' fill='%23ffd25a' fill-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E&quot;); background-size: 900px 900px;">
+  </div>
+
+  <!-- Logo & Tiêu đề đơn vị -->
+  <div class="relative z-10 flex flex-col items-center text-center mb-6">
+    <!-- THAY 'logo-cscd.png' BẰNG FILE LOGO CSCĐ CỦA BẠN -->
+    <img src="logo-cscd.png" alt="Logo Cảnh sát cơ động"
+         class="w-[140px] h-[140px] sm:w-[155px] sm:h-[155px] object-contain drop-shadow-xl mb-3" />
+    <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide uppercase" style="color: #ffcc32;">
+      BỘ TƯ LỆNH CẢNH SÁT CƠ ĐỘNG
+    </h1>
+    <p class="text-sm sm:text-base font-medium mt-1" style="color: #f4bd2f;">
+      Trung tâm huấn luyện, bồi dưỡng nghiệp vụ và giáo dục nghề nghiệp số 2
+    </p>
+  </div>
+
+  <!-- Thẻ đăng nhập trắng (chỉ ID + Mật khẩu + Tư cách) -->
+  <div id="login-card" class="relative z-10 w-full max-w-[460px] bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-white/60">
+    <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-5">Đăng nhập hệ thống</h2>
+
+    <form id="form-login" class="space-y-4">
+      <!-- Tư cách đăng nhập -->
+      <div>
+        <label for="login-role" class="block text-xs font-semibold text-slate-600 mb-1.5">Tư cách đăng nhập</label>
+        <div class="relative">
+          <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+          </span>
+          <select id="login-role"
+                  class="w-full h-11 pl-10 pr-4 text-sm text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#d71920]/30 focus:border-[#d71920] transition cursor-pointer">
+            <option value="student">Học viên</option>
+            <option value="manager">Cán bộ quản lý</option>
+            <option value="trainer">Cán bộ huấn luyện</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ID / Số định danh -->
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <i data-lucide="user" class="w-4 h-4"></i>
+        </span>
+        <input id="login-id" type="text" required autocomplete="username"
+               placeholder="Nhập ID tài khoản (VD: hocvien)"
+               class="w-full h-12 pl-10 pr-4 text-sm text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#d71920]/30 focus:border-[#d71920] transition" />
+      </div>
+
+      <!-- Mật khẩu -->
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </span>
+        <input id="login-password" type="password" required autocomplete="current-password"
+               placeholder="Mật khẩu"
+               class="w-full h-12 pl-10 pr-11 text-sm text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#d71920]/30 focus:border-[#d71920] transition" />
+        <button id="btn-toggle-pw" type="button"
+                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-slate-700 cursor-pointer"
+                title="Hiện / ẩn mật khẩu">
+          <i id="icon-toggle-pw" data-lucide="eye" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Thông báo lỗi -->
+      <div id="login-error" class="hidden text-xs font-medium text-[#d71920] bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+        ID, mật khẩu hoặc tư cách đăng nhập không đúng.
+      </div>
+
+      <!-- Nút Đăng nhập đỏ -->
+      <button id="btn-login-submit" type="submit"
+              class="w-full h-12 rounded-lg text-white font-semibold text-sm sm:text-base transition cursor-pointer shadow-md hover:brightness-95 active:scale-[0.99]"
+              style="background-color: #d71920;">
+        Đăng nhập
+      </button>
+    </form>
+
+    <!-- Nút điền nhanh phục vụ thuyết trình Demo -->
+    <div class="mt-4 pt-4 border-t border-slate-100">
+      <p class="text-[11px] text-slate-500 mb-2">Điền nhanh tài khoản demo (mật khẩu: <strong>123456</strong>):</p>
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btn-fill-student" type="button" class="px-2 py-1.5 rounded-md text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition cursor-pointer">Học viên</button>
+        <button id="btn-fill-manager" type="button" class="px-2 py-1.5 rounded-md text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">CB Quản lý</button>
+        <button id="btn-fill-trainer" type="button" class="px-2 py-1.5 rounded-md text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 transition cursor-pointer">CB Huấn luyện</button>
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs text-slate-600 text-center">
+      Trường hợp không đăng nhập được, vui lòng <span class="underline font-semibold cursor-pointer" onclick="alert('Tài khoản demo:\n• Học viên: hocvien / 123456\n• Cán bộ quản lý: quanly / 123456\n• Cán bộ huấn luyện: huanluyen / 123456')">xem hướng dẫn</span>
+    </p>
+  </div>
+</div>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -1084,5 +1181,464 @@
 
   <!-- File JavaScript riêng -->
   <script src="cds.js"></script>
+
+  <script>
+  (function () {
+    const SESSION_KEY = "k02_demo_role";
+    const QA_STORAGE_KEY = "k02_training_qa_items";
+
+    // 1. CẤU HÌNH 3 TÀI KHOẢN & PHÂN QUYỀN
+    const DEMO_ACCOUNTS = {
+      hocvien: {
+        password: "123456",
+        role: "student",
+        label: "Học viên",
+        icon: "graduation-cap",
+        badgeClasses: ["bg-emerald-500/20", "text-emerald-200", "border-emerald-400/40"],
+        allowedTabs: ["training", "inspection"],
+        defaultTab: "training",
+        showOfficerTools: false,
+        showFitnessCard: false,
+        inspectionLabel: "Chấm điểm Nội vụ"
+      },
+      quanly: {
+        password: "123456",
+        role: "manager",
+        label: "Cán bộ Quản lý",
+        icon: "shield-check",
+        badgeClasses: ["bg-amber-500/20", "text-amber-200", "border-amber-400/40"],
+        allowedTabs: ["overview", "roster", "inspection", "handbook", "inventory"],
+        defaultTab: "overview",
+        showOfficerTools: true,
+        showFitnessCard: true,
+        inspectionLabel: "Chấm Nội vụ & Thể lực"
+      },
+      huanluyen: {
+        password: "123456",
+        role: "trainer",
+        label: "Cán bộ Huấn luyện",
+        icon: "award",
+        badgeClasses: ["bg-sky-500/20", "text-sky-200", "border-sky-400/40"],
+        allowedTabs: ["training"],
+        defaultTab: "training",
+        showOfficerTools: false,
+        showFitnessCard: false,
+        inspectionLabel: "Chấm Nội vụ & Thể lực"
+      }
+    };
+
+    const ROLE_CONFIG = {
+      student: DEMO_ACCOUNTS.hocvien,
+      manager: DEMO_ACCOUNTS.quanly,
+      trainer: DEMO_ACCOUNTS.huanluyen
+    };
+
+    const ALL_BADGE_CLASSES = [
+      "bg-emerald-500/20", "text-emerald-200", "border-emerald-400/40",
+      "bg-amber-500/20", "text-amber-200", "border-amber-400/40",
+      "bg-sky-500/20", "text-sky-200", "border-sky-400/40"
+    ];
+
+    let currentRole = null;
+    let qaScope = "all";
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 2. HỆ THỐNG HỎI – ĐÁP (ĐỒNG BỘ localStorage XUYÊN VAI TRÒ)
+    function loadQAItems() {
+      try {
+        const raw = localStorage.getItem(QA_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveQAItems(items) {
+      localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function getCurrentLessonTitle() {
+      const tag = document.getElementById("qa-current-lesson-tag");
+      return tag ? tag.textContent.trim() : "Bài học hiện tại";
+    }
+
+    function syncQAFormVisibility() {
+      const formEl = document.getElementById("form-training-qa");
+      if (!formEl) return;
+      if (currentRole === "trainer") {
+        formEl.classList.add("hidden");
+        formEl.style.display = "none";
+      } else {
+        formEl.classList.remove("hidden");
+        formEl.style.display = "";
+      }
+    }
+
+    function renderQA() {
+      syncQAFormVisibility();
+
+      const listEl = document.getElementById("qa-list-container");
+      const badgeEl = document.getElementById("qa-pending-badge");
+      if (!listEl) return;
+
+      const items = loadQAItems();
+      const pendingCount = items.filter((q) => !q.answer || !q.answer.trim()).length;
+      if (badgeEl) {
+        badgeEl.textContent = `${pendingCount} câu chờ giải đáp`;
+      }
+
+      const currentLesson = getCurrentLessonTitle();
+      const filtered = qaScope === "lesson"
+        ? items.filter((q) => q.lesson === currentLesson)
+        : items;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">Chưa có câu hỏi nào${qaScope === "lesson" ? " cho bài học này" : ""}.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((q) => {
+        const isAnswered = Boolean(q.answer && q.answer.trim());
+        const statusBadge = isAnswered
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 shrink-0">Đã giải đáp</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 shrink-0">Chờ cán bộ trả lời</span>`;
+
+        const answerBlock = isAnswered
+          ? `<div class="mt-2.5 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-slate-800">
+               <p class="font-bold text-emerald-800 mb-0.5">Phản hồi từ Cán bộ Huấn luyện:</p>
+               <p class="leading-relaxed">${escapeHtml(q.answer)}</p>
+               <p class="text-[10px] text-emerald-700 mt-1">${escapeHtml(q.answeredAt || "")}</p>
+             </div>`
+          : "";
+
+        const replyForm = currentRole === "trainer"
+          ? `<div class="mt-2.5 pt-2 border-t border-slate-200 space-y-2">
+               <textarea data-reply-input="${escapeHtml(q.id)}" rows="2" placeholder="Nhập nội dung giải đáp cho học viên..."
+                 class="w-full p-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-600">${escapeHtml(q.answer || "")}</textarea>
+               <div class="flex justify-end gap-2">
+                 <button type="button" data-reply-btn="${escapeHtml(q.id)}"
+                   class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold transition cursor-pointer">
+                   ${isAnswered ? "Cập nhật phản hồi" : "Gửi phản hồi"}
+                 </button>
+               </div>
+             </div>`
+          : "";
+
+        return `
+          <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div class="text-xs">
+                <span class="font-bold text-slate-900">${escapeHtml(q.student)}</span>
+                <span class="text-slate-400 mx-1">•</span>
+                <span class="text-slate-500">${escapeHtml(q.lesson)}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(q.question)}</p>
+            <p class="text-[10px] text-slate-400 mt-1">Gửi lúc: ${escapeHtml(q.createdAt)}</p>
+            ${answerBlock}
+            ${replyForm}
+          </div>
+        `;
+      }).join("");
+
+      refreshIcons();
+    }
+
+    function bindQAEvents() {
+      // Bắt sự kiện gửi câu hỏi ở pha capture để chặn handler cũ của cds.js
+      document.addEventListener("submit", (e) => {
+        if (!e.target || e.target.id !== "form-training-qa") return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (currentRole === "trainer") return;
+
+        const studentSelect = document.getElementById("qa-student-select");
+        const questionInput = document.getElementById("qa-question-input");
+        const question = questionInput ? questionInput.value.trim() : "";
+        if (!question) return;
+
+        const studentName = (studentSelect && studentSelect.value)
+          ? (studentSelect.options[studentSelect.selectedIndex]?.text || studentSelect.value)
+          : "Học viên";
+
+        const items = loadQAItems();
+        items.unshift({
+          id: "qa_" + Date.now(),
+          student: studentName,
+          lesson: getCurrentLessonTitle(),
+          question: question,
+          answer: "",
+          createdAt: new Date().toLocaleString("vi-VN"),
+          answeredAt: ""
+        });
+        saveQAItems(items);
+
+        if (questionInput) questionInput.value = "";
+        qaScope = "all";
+        updateScopeButtons();
+        renderQA();
+      }, true);
+
+      // Bắt sự kiện bấm nút "Gửi phản hồi" bằng event delegation (không bao giờ mất sự kiện)
+      document.addEventListener("click", (e) => {
+        const replyBtn = e.target.closest("[data-reply-btn]");
+        if (replyBtn) {
+          e.preventDefault();
+          const id = replyBtn.getAttribute("data-reply-btn");
+          const textarea = document.querySelector(`[data-reply-input="${id}"]`);
+          const answerText = textarea ? textarea.value.trim() : "";
+          if (!answerText) return;
+
+          const all = loadQAItems();
+          const target = all.find((item) => item.id === id);
+          if (target) {
+            target.answer = answerText;
+            target.answeredAt = new Date().toLocaleString("vi-VN");
+            saveQAItems(all);
+            renderQA();
+          }
+          return;
+        }
+
+        const scopeBtn = e.target.closest(".btn-qa-scope");
+        if (scopeBtn) {
+          qaScope = scopeBtn.getAttribute("data-qa-scope") || "all";
+          updateScopeButtons();
+          renderQA();
+        }
+      });
+    }
+
+    function updateScopeButtons() {
+      document.querySelectorAll(".btn-qa-scope").forEach((b) => {
+        const active = b.getAttribute("data-qa-scope") === qaScope;
+        b.classList.toggle("bg-white", active);
+        b.classList.toggle("text-slate-900", active);
+        b.classList.toggle("shadow-2xs", active);
+        b.classList.toggle("font-semibold", active);
+        b.classList.toggle("text-slate-600", !active);
+      });
+    }
+
+    // 3. KHỞI TẠO ĐĂNG NHẬP & PHÂN QUYỀN
+    function initAuth() {
+      const overlay = document.getElementById("login-overlay");
+      const loginCard = document.getElementById("login-card");
+      const formLogin = document.getElementById("form-login");
+      const selectRole = document.getElementById("login-role");
+      const inputId = document.getElementById("login-id");
+      const inputPw = document.getElementById("login-password");
+      const errorBox = document.getElementById("login-error");
+      const btnTogglePw = document.getElementById("btn-toggle-pw");
+      const btnFillStudent = document.getElementById("btn-fill-student");
+      const btnFillManager = document.getElementById("btn-fill-manager");
+      const btnFillTrainer = document.getElementById("btn-fill-trainer");
+      const btnSubmit = document.getElementById("btn-login-submit");
+      const btnLogout = document.getElementById("btn-logout");
+      const roleBadge = document.getElementById("role-badge");
+      const roleBadgeText = document.getElementById("role-badge-text");
+      const roleBadgeIcon = document.getElementById("role-badge-icon");
+      const btnBriefing = document.getElementById("btn-briefing");
+      const btnResetDemo = document.getElementById("btn-reset-demo");
+      const fitnessCard = document.getElementById("card-fitness");
+      const inspectionGrid = document.getElementById("inspection-main-grid");
+      const inspectionLabel = document.getElementById("tab-label-inspection");
+
+      function activateTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabId);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          const isTarget = panel.id === `tab-${tabId}`;
+          panel.classList.toggle("hidden", !isTarget);
+          panel.style.display = isTarget ? "" : "none";
+        });
+        setTimeout(() => window.dispatchEvent(new Event("resize")), 100);
+      }
+
+      function applyRole(roleKey) {
+        const cfg = ROLE_CONFIG[roleKey];
+        if (!cfg) return;
+        currentRole = roleKey;
+
+        // Ẩn/hiện cứng từng tab bằng cả class và inline style
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          const allowed = cfg.allowedTabs.includes(btn.dataset.tab);
+          btn.classList.toggle("hidden", !allowed);
+          btn.style.display = allowed ? "" : "none";
+        });
+
+        // Ẩn/hiện công cụ chỉ dành cho Cán bộ Quản lý
+        if (btnBriefing) {
+          btnBriefing.classList.toggle("hidden", !cfg.showOfficerTools);
+          btnBriefing.style.display = cfg.showOfficerTools ? "" : "none";
+        }
+        if (btnResetDemo) {
+          btnResetDemo.classList.toggle("hidden", !cfg.showOfficerTools);
+          btnResetDemo.style.display = cfg.showOfficerTools ? "" : "none";
+        }
+
+        if (fitnessCard) {
+          fitnessCard.classList.toggle("hidden", !cfg.showFitnessCard);
+          fitnessCard.style.display = cfg.showFitnessCard ? "" : "none";
+        }
+        if (inspectionGrid) {
+          inspectionGrid.classList.toggle("lg:grid-cols-2", cfg.showFitnessCard);
+          inspectionGrid.classList.toggle("lg:grid-cols-1", !cfg.showFitnessCard);
+        }
+        if (inspectionLabel) inspectionLabel.textContent = cfg.inspectionLabel;
+
+        if (roleBadge) {
+          roleBadge.classList.remove("hidden", ...ALL_BADGE_CLASSES);
+          roleBadge.classList.add(...cfg.badgeClasses);
+          roleBadge.style.display = "";
+        }
+        if (roleBadgeText) roleBadgeText.textContent = cfg.label;
+        if (roleBadgeIcon) roleBadgeIcon.setAttribute("data-lucide", cfg.icon);
+        if (btnLogout) {
+          btnLogout.classList.remove("hidden");
+          btnLogout.style.display = "";
+        }
+
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.style.display = "none";
+        }
+        document.body.classList.remove("overflow-hidden");
+
+        activateTab(cfg.defaultTab);
+        qaScope = "all";
+        updateScopeButtons();
+        renderQA();
+        // Đảm bảo đồng bộ lại sau khi cds.js hoàn tất render bài học
+        setTimeout(() => {
+          syncQAFormVisibility();
+          renderQA();
+        }, 150);
+        refreshIcons();
+      }
+
+      function showLogin() {
+        currentRole = null;
+        sessionStorage.removeItem(SESSION_KEY);
+        if (errorBox) errorBox.classList.add("hidden");
+        if (inputPw) {
+          inputPw.value = "";
+          inputPw.type = "password";
+        }
+        if (overlay) {
+          overlay.classList.remove("hidden");
+          overlay.style.display = "flex";
+        }
+        document.body.classList.add("overflow-hidden");
+        if (roleBadge) {
+          roleBadge.classList.add("hidden");
+          roleBadge.style.display = "none";
+        }
+        if (btnLogout) {
+          btnLogout.classList.add("hidden");
+          btnLogout.style.display = "none";
+        }
+        refreshIcons();
+        if (inputId) setTimeout(() => inputId.focus(), 50);
+      }
+
+      function fillDemo(id) {
+        const acc = DEMO_ACCOUNTS[id];
+        if (!acc) return;
+        if (selectRole) selectRole.value = acc.role;
+        if (inputId) inputId.value = id;
+        if (inputPw) inputPw.value = acc.password;
+        if (errorBox) errorBox.classList.add("hidden");
+        if (btnSubmit) btnSubmit.focus();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (!currentRole) return;
+          const cfg = ROLE_CONFIG[currentRole];
+          if (!cfg) return;
+          if (!cfg.allowedTabs.includes(btn.dataset.tab)) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            activateTab(cfg.defaultTab);
+            return;
+          }
+          activateTab(btn.dataset.tab);
+          if (btn.dataset.tab === "training") {
+            setTimeout(() => {
+              syncQAFormVisibility();
+              renderQA();
+            }, 80);
+          }
+        }, true);
+      });
+
+      if (btnTogglePw && inputPw) {
+        btnTogglePw.addEventListener("click", () => {
+          const isHidden = inputPw.type === "password";
+          inputPw.type = isHidden ? "text" : "password";
+          btnTogglePw.innerHTML = `<i id="icon-toggle-pw" data-lucide="${isHidden ? "eye-off" : "eye"}" class="w-4 h-4"></i>`;
+          refreshIcons();
+        });
+      }
+
+      if (btnFillStudent) btnFillStudent.addEventListener("click", () => fillDemo("hocvien"));
+      if (btnFillManager) btnFillManager.addEventListener("click", () => fillDemo("quanly"));
+      if (btnFillTrainer) btnFillTrainer.addEventListener("click", () => fillDemo("huanluyen"));
+
+      if (formLogin) {
+        formLogin.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const enteredRole = selectRole ? selectRole.value : "";
+          const enteredId = inputId ? inputId.value.trim().toLowerCase() : "";
+          const enteredPw = inputPw ? inputPw.value.trim() : "";
+          const account = DEMO_ACCOUNTS[enteredId];
+
+          if (account && account.role === enteredRole && enteredPw === account.password) {
+            if (errorBox) errorBox.classList.add("hidden");
+            sessionStorage.setItem(SESSION_KEY, account.role);
+            applyRole(account.role);
+          } else {
+            if (errorBox) errorBox.classList.remove("hidden");
+            if (loginCard) {
+              loginCard.classList.remove("login-shake");
+              void loginCard.offsetWidth;
+              loginCard.classList.add("login-shake");
+            }
+          }
+        });
+      }
+
+      if (btnLogout) btnLogout.addEventListener("click", showLogin);
+      bindQAEvents();
+
+      sessionStorage.removeItem(SESSION_KEY);
+showLogin();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAuth);
+    } else {
+      initAuth();
+    }
+  })();
+</script>
 </body>
 </html>
